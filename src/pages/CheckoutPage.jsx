@@ -204,8 +204,10 @@ export default function CheckoutPage() {
       clearCart();
       navigate(`/order-confirmed/${orderId}?orderNumber=${orderNumber}`);
     } catch (e) {
-      toast.error(isRTL ? 'فشل إرسال الطلب، حاول مرة أخرى' : 'Failed to place order');
-    }
+    console.error('ORDER ERROR:', e);
+  console.error('ERROR CODE:', e.code);
+  console.error('ERROR MESSAGE:', e.message);
+  toast.error(isRTL ? 'فشل إرسال الطلب، حاول مرة أخرى' : 'Failed to place order');    }
     setSubmitting(false);
   };
 
